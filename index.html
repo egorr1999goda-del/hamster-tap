@@ -70,6 +70,7 @@
             justify-content: center;
             font-size: 115px;
             cursor: pointer;
+            touch-action: manipulation;
             transition: transform 0.08s ease;
         }
         .hamster-btn:active {
@@ -140,8 +141,10 @@
     </div>
 
     <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand();
+        const tg = window.Telegram && window.Telegram.WebApp;
+        if (tg && tg.expand) {
+            tg.expand();
+        }
 
         let score = parseInt(localStorage.getItem('hamster_score')) || 0;
         let energy = parseInt(localStorage.getItem('hamster_energy')) || 500;
@@ -169,22 +172,25 @@
             energy -= tapValue;
             updateUI();
 
-            if (tg.HapticFeedback) {
-                tg.HapticFeedback.impactOccurred('light');
-            }
+            try {
+                if (tg && tg.HapticFeedback) {
+                    tg.HapticFeedback.impactOccurred('light');
+                }
+            } catch (e) {}
 
             const rect = wrapper.getBoundingClientRect();
             const plusOne = document.createElement('div');
             plusOne.className = 'floating-text';
             plusOne.textContent = `+${tapValue}`;
-            plusOne.style.left = `${clientX - rect.left - 15}px`;
-            plusOne.style.top = `${clientY - rect.top - 20}px`;
+            plusOne.style.left = `${(clientX || rect.left + 110) - rect.left - 15}px`;
+            plusOne.style.top = `${(clientY || rect.top + 110) - rect.top - 20}px`;
             wrapper.appendChild(plusOne);
 
             setTimeout(() => plusOne.remove(), 800);
         }
 
         hamsterBtn.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
             handleTap(e.clientX, e.clientY);
         });
 
@@ -199,3 +205,4 @@
     </script>
 </body>
 </html>
+
