@@ -15,9 +15,11 @@ body{margin:0;background:radial-gradient(circle,#2b2d42,#12131c);color:#fff;font
 .val2{font-size:24px;font-weight:800;color:#4cc9f0}
 .rate{font-size:11px;color:#90be6d}
 .wrap{position:relative;margin:10px 0}
-.btn{width:170px;height:170px;border-radius:50%;background:linear-gradient(145deg,#fb8500,#ffb703);border:6px solid #ffd166;box-shadow:0 10px 25px rgba(251,133,0,.4);display:flex;align-items:center;justify-content:center;font-size:90px;cursor:pointer;touch-action:manipulation;transition:transform .08s}
-.btn:active{transform:scale(.92)}
-.fly{position:absolute;font-size:24px;font-weight:700;pointer-events:none;animation:up .8s forwards}
+.pet{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#4a4e69,#22223b 70%,#12131c);border:4px solid #6c757d;box-shadow:0 15px 35px rgba(0,0,0,.6),inset 0 4px 15px rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;touch-action:manipulation;transition:transform .08s}
+.pet:active{transform:scale(.93)}
+.pet img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pet-emoji{font-size:130px;line-height:1;filter:drop-shadow(0 10px 12px rgba(0,0,0,.65))}
+.fly{position:absolute;font-size:24px;font-weight:700;color:#fff;pointer-events:none;animation:up .8s forwards;text-shadow:0 2px 4px rgba(0,0,0,.7)}
 @keyframes up{to{opacity:0;transform:translateY(-75px)}}
 .en{width:92%;max-width:400px;margin-bottom:8px;font-size:13px}
 .bar{width:100%;height:10px;background:#2b2d42;border-radius:8px;overflow:hidden;margin-top:4px}
@@ -26,7 +28,7 @@ body{margin:0;background:radial-gradient(circle,#2b2d42,#12131c);color:#fff;font
 .item{display:flex;align-items:center;justify-content:space-between;background:#1d1f30;border:1px solid #353854;border-radius:12px;padding:9px 12px}
 .t{font-size:14px;font-weight:700}
 .d{font-size:11px;color:#adb5bd}
-.buy{background:#ffb703;color:#12131c;border:none;border-radius:8px;padding:8px 10px;font-size:13px;font-weight:800;min-width:90px;cursor:pointer}
+.buy{background:#ffb703;color:#12131c;border:none;border-radius:8px;padding:8px 10px;font-size:13px;font-weight:800;min-width:92px;cursor:pointer}
 .buy:disabled{background:#3a3d56;color:#7b809a}
 </style>
 </head>
@@ -36,7 +38,11 @@ body{margin:0;background:radial-gradient(circle,#2b2d42,#12131c);color:#fff;font
   <div class="card"><div class="lbl">🪙 МОНЕТЫ</div><div class="val1" id="s">0</div><div class="rate" id="sr">+0 / сек</div></div>
   <div class="card"><div class="lbl">💎 КРИСТАЛЛЫ</div><div class="val2" id="g">0</div><div class="rate" id="gr">+0 / сек</div></div>
 </div>
-<div class="wrap" id="w"><div class="btn" onclick="tap(event)">🐹</div></div>
+<div class="wrap" id="w">
+  <div class="pet" onclick="tap(event)">
+    <div class="pet-emoji">🐹</div>
+  </div>
+</div>
 <div class="en">
   <div style="display:flex;justify-content:space-between"><span>⚡ Энергия</span><span id="et">500 / 500</span></div>
   <div class="bar"><div class="fill" id="ef"></div></div>
@@ -69,7 +75,7 @@ function tap(ev){
   if(e<1)return;s+=tl;e--;ui();
   let w=document.getElementById('w'),r=w.getBoundingClientRect(),p=document.createElement('div');
   p.className='fly';p.textContent='+'+tl;
-  p.style.left=(ev.clientX?ev.clientX-r.left-15:70)+'px';p.style.top=(ev.clientY?ev.clientY-r.top-20:60)+'px';
+  p.style.left=(ev.clientX?ev.clientX-r.left-15:75)+'px';p.style.top=(ev.clientY?ev.clientY-r.top-20:65)+'px';
   w.appendChild(p);setTimeout(()=>p.remove(),800);
 }
 function buy(k){let c=cost[k]();if(s>=c){s-=c;if(k=='t')tl++;if(k=='a')al++;if(k=='w')wl++;ui();}}
