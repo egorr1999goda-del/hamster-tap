@@ -1,208 +1,80 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Крипта Хомяк</title>
-    <script src="https://telegram.org"></script>
-    <style>
-        * {
-            box-sizing: border-box;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-        }
-        body {
-            margin: 0;
-            padding: 0;
-            background: radial-gradient(circle at center, #2b2d42 0%, #12131c 100%);
-            color: #ffffff;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            height: 100vh;
-            overflow: hidden;
-        }
-        .disclaimer {
-            width: 100%;
-            background-color: #d90429;
-            color: #ffffff;
-            text-align: center;
-            padding: 10px 12px;
-            font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
-            z-index: 10;
-        }
-        .score-container {
-            text-align: center;
-            margin-top: 20px;
-        }
-        .score-label {
-            font-size: 14px;
-            color: #8d99ae;
-            text-transform: uppercase;
-        }
-        .score {
-            font-size: 46px;
-            font-weight: 800;
-            color: #ffb703;
-            text-shadow: 0 0 20px rgba(255, 183, 3, 0.4);
-            margin: 5px 0;
-        }
-        .hamster-wrapper {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .hamster-btn {
-            width: 220px;
-            height: 220px;
-            border-radius: 50%;
-            background: linear-gradient(145deg, #fb8500, #ffb703);
-            border: 8px solid #ffd166;
-            box-shadow: 0 15px 35px rgba(251, 133, 0, 0.4), inset 0 -10px 20px rgba(0,0,0,0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 115px;
-            cursor: pointer;
-            touch-action: manipulation;
-            transition: transform 0.08s ease;
-        }
-        .hamster-btn:active {
-            transform: scale(0.93);
-        }
-        .floating-text {
-            position: absolute;
-            font-size: 28px;
-            font-weight: bold;
-            color: #ffffff;
-            pointer-events: none;
-            animation: floatUp 0.8s ease-out forwards;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
-        }
-        @keyframes floatUp {
-            0% { opacity: 1; transform: translateY(0) scale(1); }
-            100% { opacity: 0; transform: translateY(-90px) scale(1.2); }
-        }
-        .energy-container {
-            width: 85%;
-            max-width: 360px;
-            margin-bottom: 30px;
-        }
-        .energy-info {
-            display: flex;
-            justify-content: space-between;
-            font-size: 15px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-        .energy-bar-bg {
-            width: 100%;
-            height: 14px;
-            background: #2b2d42;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid #4a4e69;
-        }
-        .energy-bar-fill {
-            height: 100%;
-            width: 100%;
-            background: linear-gradient(90deg, #00b4d8, #90e0ef);
-            transition: width 0.2s ease;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Крипта Хомяк</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle,#2b2d42,#12131c);color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:100vh;overflow-x:hidden}
+.top{width:100%;background:#d90429;text-align:center;padding:8px;font-size:13px;font-weight:700}
+.row{display:flex;gap:10px;width:92%;max-width:400px;margin-top:8px}
+.card{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:8px;text-align:center}
+.lbl{font-size:11px;color:#8d99ae}
+.val1{font-size:24px;font-weight:800;color:#ffb703}
+.val2{font-size:24px;font-weight:800;color:#4cc9f0}
+.rate{font-size:11px;color:#90be6d}
+.wrap{position:relative;margin:10px 0}
+.btn{width:170px;height:170px;border-radius:50%;background:linear-gradient(145deg,#fb8500,#ffb703);border:6px solid #ffd166;box-shadow:0 10px 25px rgba(251,133,0,.4);display:flex;align-items:center;justify-content:center;font-size:90px;cursor:pointer;touch-action:manipulation;transition:transform .08s}
+.btn:active{transform:scale(.92)}
+.fly{position:absolute;font-size:24px;font-weight:700;pointer-events:none;animation:up .8s forwards}
+@keyframes up{to{opacity:0;transform:translateY(-75px)}}
+.en{width:92%;max-width:400px;margin-bottom:8px;font-size:13px}
+.bar{width:100%;height:10px;background:#2b2d42;border-radius:8px;overflow:hidden;margin-top:4px}
+.fill{height:100%;background:#00b4d8;transition:width .2s}
+.shop{width:92%;max-width:400px;display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.item{display:flex;align-items:center;justify-content:space-between;background:#1d1f30;border:1px solid #353854;border-radius:12px;padding:9px 12px}
+.t{font-size:14px;font-weight:700}
+.d{font-size:11px;color:#adb5bd}
+.buy{background:#ffb703;color:#12131c;border:none;border-radius:8px;padding:8px 10px;font-size:13px;font-weight:800;min-width:90px;cursor:pointer}
+.buy:disabled{background:#3a3d56;color:#7b809a}
+</style>
 </head>
 <body>
-
-    <div class="disclaimer">⚠️ Игровая валюта: нельзя вывести на реальные деньги</div>
-
-    <div class="score-container">
-        <div class="score-label">Ваш баланс монет</div>
-        <div class="score" id="score">0</div>
-    </div>
-
-    <div class="hamster-wrapper" id="hamster-wrapper">
-        <div class="hamster-btn" id="hamster">🐹</div>
-    </div>
-
-    <div class="energy-container">
-        <div class="energy-info">
-            <span>⚡ Энергия</span>
-            <span id="energy-text">500 / 500</span>
-        </div>
-        <div class="energy-bar-bg">
-            <div class="energy-bar-fill" id="energy-fill"></div>
-        </div>
-    </div>
-
-    <script>
-        const tg = window.Telegram && window.Telegram.WebApp;
-        if (tg && tg.expand) {
-            tg.expand();
-        }
-
-        let score = parseInt(localStorage.getItem('hamster_score')) || 0;
-        let energy = parseInt(localStorage.getItem('hamster_energy')) || 500;
-        const maxEnergy = 500;
-        const tapValue = 1;
-
-        const scoreEl = document.getElementById('score');
-        const energyTextEl = document.getElementById('energy-text');
-        const energyFillEl = document.getElementById('energy-fill');
-        const hamsterBtn = document.getElementById('hamster');
-        const wrapper = document.getElementById('hamster-wrapper');
-
-        function updateUI() {
-            scoreEl.textContent = score.toLocaleString('ru-RU');
-            energyTextEl.textContent = `${energy} / ${maxEnergy}`;
-            energyFillEl.style.width = `${(energy / maxEnergy) * 100}%`;
-            localStorage.setItem('hamster_score', score);
-            localStorage.setItem('hamster_energy', energy);
-        }
-
-        function handleTap(clientX, clientY) {
-            if (energy < tapValue) return;
-
-            score += tapValue;
-            energy -= tapValue;
-            updateUI();
-
-            try {
-                if (tg && tg.HapticFeedback) {
-                    tg.HapticFeedback.impactOccurred('light');
-                }
-            } catch (e) {}
-
-            const rect = wrapper.getBoundingClientRect();
-            const plusOne = document.createElement('div');
-            plusOne.className = 'floating-text';
-            plusOne.textContent = `+${tapValue}`;
-            plusOne.style.left = `${(clientX || rect.left + 110) - rect.left - 15}px`;
-            plusOne.style.top = `${(clientY || rect.top + 110) - rect.top - 20}px`;
-            wrapper.appendChild(plusOne);
-
-            setTimeout(() => plusOne.remove(), 800);
-        }
-
-        hamsterBtn.addEventListener('pointerdown', (e) => {
-            e.preventDefault();
-            handleTap(e.clientX, e.clientY);
-        });
-
-        setInterval(() => {
-            if (energy < maxEnergy) {
-                energy++;
-                updateUI();
-            }
-        }, 1000);
-
-        updateUI();
-    </script>
+<div class="top">⚠️ Игровая валюта: нельзя вывести на реальные деньги</div>
+<div class="row">
+  <div class="card"><div class="lbl">🪙 МОНЕТЫ</div><div class="val1" id="s">0</div><div class="rate" id="sr">+0 / сек</div></div>
+  <div class="card"><div class="lbl">💎 КРИСТАЛЛЫ</div><div class="val2" id="g">0</div><div class="rate" id="gr">+0 / сек</div></div>
+</div>
+<div class="wrap" id="w"><div class="btn" onclick="tap(event)">🐹</div></div>
+<div class="en">
+  <div style="display:flex;justify-content:space-between"><span>⚡ Энергия</span><span id="et">500 / 500</span></div>
+  <div class="bar"><div class="fill" id="ef"></div></div>
+</div>
+<div class="shop">
+  <div class="item"><div><div class="t">👆 Сила тапа (Ур. <span id="tl">1</span>)</div><div class="d">+<span id="tp">1</span> монет за клик</div></div><button class="buy" id="bt" onclick="buy('t')">100 🪙</button></div>
+  <div class="item"><div><div class="t">🤖 Автокликер (Ур. <span id="al">0</span>)</div><div class="d">+<span id="ap">0</span> монет в секунду</div></div><button class="buy" id="ba" onclick="buy('a')">1 000 🪙</button></div>
+  <div class="item"><div><div class="t">👷 Работники (<span id="wl">0</span> шт.)</div><div class="d">+5 🪙 и +1 💎 в сек за каждого</div></div><button class="buy" id="bw" onclick="buy('w')">500 🪙</button></div>
+</div>
+<script>
+let s=+localStorage.getItem('hs')||0,g=+localStorage.getItem('hg')||0,e=+localStorage.getItem('he')||500;
+let tl=+localStorage.getItem('ht')||1,al=+localStorage.getItem('ha')||0,wl=+localStorage.getItem('hw')||0;
+const cost={t:()=>Math.floor(100*Math.pow(1.8,tl-1)),a:()=>Math.floor(1000*Math.pow(2.5,al)),w:()=>Math.floor(500*Math.pow(2.1,wl))};
+function ui(){
+  let cs=al*2+wl*5,gs=wl;
+  document.getElementById('s').textContent=s.toLocaleString('ru-RU');
+  document.getElementById('g').textContent=g.toLocaleString('ru-RU');
+  document.getElementById('sr').textContent='+'+cs.toLocaleString('ru-RU')+' / сек';
+  document.getElementById('gr').textContent='+'+gs.toLocaleString('ru-RU')+' / сек';
+  document.getElementById('et').textContent=e+' / 500';
+  document.getElementById('ef').style.width=(e/5)+'%';
+  document.getElementById('tl').textContent=tl;document.getElementById('tp').textContent=tl;
+  document.getElementById('al').textContent=al;document.getElementById('ap').textContent=al*2;
+  document.getElementById('wl').textContent=wl;
+  ['t','a','w'].forEach(k=>{let c=cost[k](),b=document.getElementById('b'+k);b.textContent=c.toLocaleString('ru-RU')+' 🪙';b.disabled=s<c;});
+  localStorage.setItem('hs',s);localStorage.setItem('hg',g);localStorage.setItem('he',e);
+  localStorage.setItem('ht',tl);localStorage.setItem('ha',al);localStorage.setItem('hw',wl);
+}
+function tap(ev){
+  if(e<1)return;s+=tl;e--;ui();
+  let w=document.getElementById('w'),r=w.getBoundingClientRect(),p=document.createElement('div');
+  p.className='fly';p.textContent='+'+tl;
+  p.style.left=(ev.clientX?ev.clientX-r.left-15:70)+'px';p.style.top=(ev.clientY?ev.clientY-r.top-20:60)+'px';
+  w.appendChild(p);setTimeout(()=>p.remove(),800);
+}
+function buy(k){let c=cost[k]();if(s>=c){s-=c;if(k=='t')tl++;if(k=='a')al++;if(k=='w')wl++;ui();}}
+setInterval(()=>{if(e<500)e++;s+=al*2+wl*5;g+=wl;ui();},1000);
+ui();
+</script>
 </body>
 </html>
-
